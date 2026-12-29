@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f7f2" />
+    <meta name="description" content="BIASHARA IQ — a clear view of your business finances." />
+    <title>BIASHARA IQ — Business overview</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#overview" aria-label="BIASHARA IQ home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40"><path d="M8 28.5V19m8 9.5V12m8 16.5V17m8 11.5V8" /><path d="M6 32h28" /></svg>
+          </span>
+          <span class="brand-name">BIASHARA<span>IQ</span></span>
+        </a>
+
+        <p class="side-label">WORKSPACE</p>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a class="nav-link active" href="#overview">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
+            Overview
+          </a>
+          <a class="nav-link" href="#transactions">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/><circle cx="18" cy="17" r="2.5"/></svg>
+            Transactions
+          </a>
+          <a class="nav-link" href="#performance">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16"/><path d="m7 15 4-4 3 2 5-6"/></svg>
+            Performance
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="help-card">
+            <span class="help-icon" aria-hidden="true">?</span>
+            <div><strong>Need a hand?</strong><p>Your numbers, made clearer.</p></div>
+            <a href="#about-data" aria-label="About this dashboard">→</a>
+          </div>
+          <div class="profile">
+            <div class="avatar" aria-hidden="true">BK</div>
+            <div class="profile-copy"><strong>Business owner</strong><span>My workspace</span></div>
+            <span class="profile-menu" aria-hidden="true">···</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content" id="overview">
+        <header class="topbar">
+          <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+          <div class="breadcrumb"><span>Workspace</span><span class="crumb-slash">/</span><strong>Overview</strong></div>
+          <div class="topbar-right">
+            <span class="demo-pill"><span></span> DEMO DATA</span>
+            <span class="today-label" id="today-label"></span>
+            <div class="avatar avatar-small" aria-label="Business owner">BK</div>
+          </div>
+        </header>
+
+        <div class="page-content">
+          <section class="page-heading">
+            <div>
+              <p class="eyebrow">YOUR BUSINESS AT A GLANCE</p>
+              <h1>Good business starts with <span>good insight.</span></h1>
+              <p class="heading-subtitle">Here’s how your business is doing. Let’s make this a great day.</p>
+            </div>
+            <button class="button button-primary" id="add-transaction">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              Add transaction
+            </button>
+          </section>
+
+          <section class="filter-row" aria-label="Dashboard filters">
+            <div class="date-filter">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M7.5 3.5v3M16.5 3.5v3M3.5 9.5h17"/></svg>
+              <label class="sr-only" for="date-range">Date range</label>
+              <select id="date-range">
+                <option value="30">Last 30 days</option>
+                <option value="90">Last 90 days</option>
+                <option value="year">This year</option>
+                <option value="all">All time</option>
+                <option value="custom">Custom range</option>
+              </select>
+              <div class="custom-dates" id="custom-dates" hidden>
+                <label class="sr-only" for="date-start">Start date</label>
+                <input type="date" id="date-start" />
+                <span>to</span>
+                <label class="sr-only" for="date-end">End date</label>
+                <input type="date" id="date-end" />
+              </div>
+            </div>
+            <p class="filter-note">Showing <strong id="filter-count">all activity</strong></p>
+            <p class="data-note"><span class="data-dot"></span> Example figures for demonstration</p>
+          </section>
+
+          <section class="summary-grid" aria-label="Financial summary">
+            <article class="summary-card balance-card">
+              <div class="card-topline"><span class="metric-label">Net profit</span><span class="metric-icon green-icon" aria-hidden="true">↗</span></div>
+              <p class="metric-value" id="net-profit">KSh 0</p>
+              <div class="metric-foot"><span class="metric-caption">Revenue minus expenses</span><span class="metric-trend" id="profit-trend">—</span></div>
+              <div class="mini-chart" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            </article>
+            <article class="summary-card">
+              <div class="card-topline"><span class="metric-label">Total revenue</span><span class="metric-icon revenue-icon" aria-hidden="true">↗</span></div>
+              <p class="metric-value" id="total-revenue">KSh 0</p>
+              <div class="metric-foot"><span class="metric-caption">Money coming in</span><span class="metric-detail" id="revenue-count">0 sales</span></div>
+              <div class="metric-accent revenue-accent"></div>
+            </article>
+            <article class="summary-card">
+              <div class="card-topline"><span class="metric-label">Total expenses</span><span class="metric-icon expense-icon" aria-hidden="true">↘</span></div>
+              <p class="metric-value" id="total-expenses">KSh 0</p>
+              <div class="metric-foot"><span class="metric-caption">Money going out</span><span class="metric-detail" id="expense-count">0 costs</span></div>
+              <div class="metric-accent expense-accent"></div>
+            </article>
+            <article class="summary-card">
+              <div class="card-topline"><span class="metric-label">Profit margin</span><span class="metric-icon margin-icon" aria-hidden="true">%</span></div>
+              <p class="metric-value" id="profit-margin">0%</p>
+              <div class="metric-foot"><span class="metric-caption">Profit per KSh 100 earned</span><span class="metric-detail" id="margin-status">Based on revenue</span></div>
+              <div class="metric-accent margin-accent"></div>
+            </article>
+          </section>
+
+          <section class="charts-grid" id="performance" aria-label="Business performance charts">
+            <article class="panel revenue-panel">
+              <div class="panel-heading">
+                <div><p class="eyebrow">THE BIG PICTURE</p><h2>Revenue &amp; expenses</h2></div>
+                <div class="chart-legend"><span><i class="legend-dot income-dot"></i>Revenue</span><span><i class="legend-dot cost-dot"></i>Expenses</span></div>
+              </div>
+              <div class="chart-summary"><strong id="chart-total">KSh 0</strong><span>revenue in selected period</span></div>
+              <div class="line-chart-wrap"><canvas id="revenue-chart" aria-label="Revenue and expense trend chart"></canvas></div>
+              <p class="chart-empty" id="revenue-empty" hidden>No transactions in this date range yet.</p>
+            </article>
+            <article class="panel category-panel">
+              <div class="panel-heading">
+                <div><p class="eyebrow">WHERE IT GOES</p><h2>Expense breakdown</h2></div>
+                <span class="panel-icon" aria-hidden="true">···</span>
+              </div>
+              <div class="donut-wrap">
+                <canvas id="expense-chart" aria-label="Expense breakdown by category"></canvas>
+                <div class="donut-center"><strong id="donut-total">KSh 0</strong><span>Total spend</span></div>
+              </div>
+              <div class="category-legend" id="category-legend"></div>
+              <p class="chart-empty" id="expense-empty" hidden>No expenses in this date range yet.</p>
+            </article>
+          </section>
+
+          <section class="panel transactions-panel" id="transactions">
+            <div class="transactions-heading">
+              <div><p class="eyebrow">YOUR LATEST ACTIVITY</p><h2>Transactions <span class="table-count" id="table-count">0</span></h2></div>
+              <div class="table-actions">
+                <label class="search-box">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+                  <span class="sr-only">Search transactions</span>
+                  <input id="transaction-search" type="search" placeholder="Search..." />
+                </label>
+                <label class="type-filter"><span class="sr-only">Filter transaction type</span>
+                  <select id="type-filter"><option value="all">All types</option><option value="income">Revenue</option><option value="expense">Expenses</option></select>
+                </label>
+                <button class="button button-outline" id="export-csv">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></svg>
+                  Export CSV
+                </button>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th scope="col">DESCRIPTION</th><th scope="col">CATEGORY</th><th scope="col">DATE</th><th scope="col">TYPE</th><th scope="col" class="amount-heading">AMOUNT</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+                <tbody id="transaction-rows"></tbody>
+              </table>
+              <div class="empty-state" id="transactions-empty" hidden>
+                <span aria-hidden="true">◌</span><strong>No transactions found</strong><p>Add a transaction or adjust your filters to see activity.</p>
+              </div>
+            </div>
+            <div class="table-footer"><span id="table-footer-label">Showing 0 transactions</span><span class="table-demo-label"><span class="data-dot"></span> Demo dataset — edit or delete examples freely</span></div>
+          </section>
+
+          <footer class="page-footer" id="about-data">
+            <span>BIASHARA IQ <span class="footer-dot">·</span> Clarity for the people building business.</span>
+            <span><span class="data-dot"></span> This dashboard uses sample demonstration data stored only in this browser.</span>
+          </footer>
+        </div>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="transaction-modal" hidden>
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-header">
+          <div><p class="eyebrow">KEEP YOUR BOOKS UP TO DATE</p><h2 id="modal-title">Add transaction</h2></div>
+          <button class="icon-button" id="close-modal" type="button" aria-label="Close dialog">×</button>
+        </div>
+        <form id="transaction-form">
+          <input type="hidden" id="transaction-id" />
+          <fieldset class="type-choice">
+            <legend>Transaction type</legend>
+            <label><input type="radio" name="type" value="income" checked /><span class="type-choice-card"><span class="choice-symbol income-symbol">↗</span><span><strong>Revenue</strong><small>Money received</small></span></span></label>
+            <label><input type="radio" name="type" value="expense" /><span class="type-choice-card"><span class="choice-symbol expense-symbol">↘</span><span><strong>Expense</strong><small>Money spent</small></span></span></label>
+          </fieldset>
+          <div class="form-grid">
+            <label class="form-field form-full"><span>Description</span><input id="description" name="description" maxlength="80" placeholder="e.g. Customer payment" required /></label>
+            <label class="form-field"><span>Amount (KSh)</span><input id="amount" name="amount" type="number" min="1" step="1" placeholder="0" required /></label>
+            <label class="form-field"><span>Category</span><select id="category" name="category" required></select></label>
+            <label class="form-field form-full"><span>Date</span><input id="transaction-date" name="date" type="date" required /></label>
+          </div>
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+          <div class="modal-actions"><button class="button button-outline" id="cancel-modal" type="button">Cancel</button><button class="button button-primary" type="submit" id="save-transaction">Save transaction</button></div>
+        </form>
+      </section>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
